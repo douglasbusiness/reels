@@ -49,3 +49,10 @@ export CHROME_PATH=$(ls /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head 
 - Toda noite a tarefa de produção faz os 3 Reels do dia seguinte e salva em `prontos/`:
   `prontos/AAAA-MM-DD-manha-<slug>.mp4`, `...-tarde-<slug>.mp4`, `...-noite-<slug>.mp4`, cada um com o `.txt` da descrição ao lado.
 - As tarefas de publicação (8h07 manhã, 15h23 tarde, 19h41 noite) só publicam o arquivo do turno: movem o `.mp4` de `prontos/` para `videos/` (git mv), push, esperam o Pages e publicam com a descrição do `.txt`.
+
+## 8. Capa e retenção (com base nos dados do perfil)
+- Dados de 29/11: pulo nos primeiros 3 s de 38–62% e tempo médio assistido de só 6–8 s. Por isso:
+  - A PRIMEIRA cena (0–3 s) tem que ter a promessa escrita grande na tela desde o 1º quadro (modelo `frase` ou `titulo`, ou cena 3D com o texto do gancho) — nunca tela escura ou rosto sem texto.
+  - Gancho falado em até 8 palavras; nada de introdução.
+- Capa: `python3 pipeline/capa.py <cena3d.mp4> <segundo> "<LINHA 1>" "<LINHA 2>" prontos/<mesmo nome>.jpg "<cor>"` (texto curto, cor do estilo do vídeo). Salvar a .jpg ao lado do .mp4 em prontos/.
+- Na publicação: mover também a .jpg para videos/ e passar `cover_url` = `https://douglasbusiness.github.io/reels/videos/<nome>.jpg` no create_video_post.
