@@ -44,3 +44,8 @@ export CHROME_PATH=$(ls /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head 
 - Windsor (conector instagram, conta 17841407281031829), ação `create_video_post` com `video_url`, `share_to_feed: true` e a descrição:
   2–4 linhas sobre o tema + `👉 Segue o perfil para não perder nenhuma dica e salva esse vídeo.` + `📚 Acesse o link da bio para aprender a escalar sem ficar no prejuízo.` + 5 hashtags.
 - Registrar o tema em `publicados.md` para não repetir.
+
+## 7. Vídeos prontos com antecedência (regra do usuário)
+- Toda noite a tarefa de produção faz os 3 Reels do dia seguinte e salva em `prontos/`:
+  `prontos/AAAA-MM-DD-manha-<slug>.mp4`, `...-tarde-<slug>.mp4`, `...-noite-<slug>.mp4`, cada um com o `.txt` da descrição ao lado.
+- As tarefas de publicação (8h07 manhã, 15h23 tarde, 19h41 noite) só publicam o arquivo do turno: movem o `.mp4` de `prontos/` para `videos/` (git mv), push, esperam o Pages e publicam com a descrição do `.txt`.
