@@ -56,3 +56,12 @@ export CHROME_PATH=$(ls /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head 
   - Gancho falado em até 8 palavras; nada de introdução.
 - Capa: `python3 pipeline/capa.py <cena3d.mp4> <segundo> "<LINHA 1>" "<LINHA 2>" prontos/<mesmo nome>.jpg "<cor>"` (texto curto, cor do estilo do vídeo). Salvar a .jpg ao lado do .mp4 em prontos/.
 - Na publicação: mover também a .jpg para videos/ e passar `cover_url` = `https://douglasbusiness.github.io/reels/videos/<nome>.jpg` no create_video_post.
+
+## 9. Carrosséis (2–3 por semana)
+- Tema: checklist, passo a passo ou resumo de um tema da Seleta/funil/escala (salvável). 6 a 8 slides: 1º = capa (destaque curto + promessa), meio = 1 ideia por slide (destaque + título + texto curto), último = "Segue o perfil e salva esse post" + "Acesse o link da bio para aprender a escalar sem ficar no prejuízo."
+- `python3 pipeline/carrossel.py slides.json carrosseis/AAAA-MM-DD-<slug> <verde|azul|amarelo|roxo>` (varie o tema de cor). Conferir as imagens.
+- Commit + push, esperar o Pages e publicar com Windsor `create_carousel_post` usando `image_urls` = links `https://douglasbusiness.github.io/reels/carrosseis/.../01.jpg` etc. e a descrição. Registrar em publicados.md.
+
+## 10. Aprendizados (relatório semanal)
+- `aprendizados.md` guarda o que funcionou (temas, ganchos, horários). A produção LÊ esse arquivo antes de escolher os temas.
+- Reel de teste: o turno da tarde publica como Trial Reel (`trial_params: {"graduation_strategy": "SS_PERFORMANCE"}`), mostrado primeiro só para não seguidores.
