@@ -1,0 +1,77 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vídeo 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&display=swap">
+<style>body{margin:0;background:#120A21;color:#F3ECFF;font:15px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px}#out{width:min(100%,calc((100vh - 130px)*var(--ar)));border-radius:12px;background:#000}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:min(100%,960px)}button,label{min-height:40px;padding:6px 16px;border:0;border-radius:99px;background:#9D6BFF;color:#fff;font:700 14px system-ui;cursor:pointer}button:disabled{opacity:.5}#seek{flex:1;accent-color:#9D6BFF}#vo{display:none}#msg{margin:0}#msg a{color:#39FF88}video{width:min(100%,960px);border-radius:12px}</style></head><body>
+<canvas id="out"></canvas><div class="bar"><button id="play">▶ Play</button><input id="seek" type="range" min="0" max="1" step=".001" value="0"><span id="time"></span><label id="voL" hidden>MP3 da narração<input id="vo" type="file" accept="audio/*"></label><button id="exp">Exportar MP4</button></div><p id="msg"></p><div id="res"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three"; import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js"; import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+const CFG = { W: 1920, H: 1080, FPS: 30, DUR: 30, MUSIC: true, SFX: true, VO: false, VOID: "", NAME: "video-3d" }; // VOID: id do asset da narração (regra 10)
+const MUSIC = { bpm: 100, root: 57, chords: [[0,4,7],[-3,0,4],[5,9,12],[7,11,14]], pad: "sawtooth", lead: "triangle", drums: true, vol: .5 };
+const CUES = []; // {t, k}: whoosh pop click rise chime thud
+/* ===== KIT (fixo) ===== */
+const $ = i => document.getElementById(i), out = $("out"), cx = out.getContext("2d"); out.width = CFG.W; out.height = CFG.H; out.style.setProperty("--ar", CFG.W / CFG.H);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, seg = (t, a, b) => clamp((t - a) / (b - a));
+const eio = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2, eout = t => 1 - Math.pow(1 - t, 3), eback = t => 1 + 2.7*Math.pow(t - 1, 3) + 1.7*Math.pow(t - 1, 2), V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, CFG.W / CFG.H, .1, 300); scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .55, ...o }), rbox = (w, h, d, r = .08) => new RoundedBoxGeometry(w, h, d, 4, r);
+const add = (g, m, x = 0, y = 0, z = 0, p = scene) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+const tex = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const VERT = CFG.H > CFG.W, V = (h, v) => VERT ? v : h, U = Math.min(CFG.W, CFG.H) / 1080; // V(valor 16:9, valor 9:16)
+const txt = (s, x, y, o = {}) => { // texto sempre dentro do quadro: quebra linha e encolhe sozinho
+  const maxW = (o.maxW ?? (VERT ? .84 : .8)) * CFG.W, maxL = o.lines ?? 3; let p = (o.size || 64) * U, lines;
+  const wrap = () => { cx.font = `${o.w || 800} ${p}px Archivo,sans-serif`; const out = []; let cur = ""; for (const w of String(s).split(/\s+/)) { const tr = cur ? cur + " " + w : w; if (cx.measureText(tr).width > maxW && cur) { out.push(cur); cur = w; } else cur = tr; } if (cur) out.push(cur); return out; };
+  for (let k = 0; k < 40; k++) { lines = wrap(); if (lines.length <= maxL && Math.max(...lines.map(l => cx.measureText(l).width)) <= maxW) break; p *= .92; }
+  const lh = p * 1.15, al = o.align || "center", mW = Math.max(...lines.map(l => cx.measureText(l).width)), m = CFG.W * .06;
+  let X = x * CFG.W; X = al === "center" ? Math.min(Math.max(X, m + mW / 2), CFG.W - m - mW / 2) : al === "left" ? Math.min(Math.max(X, m), CFG.W - m - mW) : Math.max(Math.min(X, CFG.W - m), m + mW);
+  let Y = y * CFG.H - (lines.length - 1) * lh / 2; Y = Math.min(Math.max(Y, CFG.H * .05 + p / 2), CFG.H * .95 - p / 2 - (lines.length - 1) * lh);
+  cx.save(); cx.globalAlpha = o.a ?? 1; cx.textAlign = al; cx.textBaseline = "middle";
+  lines.forEach((l, i) => { const ly = Y + i * lh, w = cx.measureText(l).width;
+    if (o.bg) { const bx = al === "center" ? X - w / 2 : al === "left" ? X : X - w; cx.fillStyle = o.bg; cx.beginPath(); cx.roundRect(bx - p * .4, ly - p * .72, w + p * .8, p * 1.44, p * .35); cx.fill(); }
+    cx.fillStyle = o.color || "#fff"; cx.fillText(l, X, ly); });
+  cx.restore(); };
+/* ===== CENA (escreva aqui) ===== */
+scene.background = new THREE.Color("#1E1334");
+const sun = new THREE.DirectionalLight("#fff", 2.2); sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); scene.add(sun, new THREE.HemisphereLight("#cbb8ff", "#1a1030", .6));
+add(new THREE.PlaneGeometry(60, 60), mat("#24173f")).rotation.x = -Math.PI / 2;
+const cube = add(rbox(1.6, 1.6, 1.6, .22), mat("#9D6BFF"), 0, .8, 0);
+function renderAt(t) { cube.scale.setScalar(Math.max(.001, eback(seg(t, .3, 1.4)))); cube.rotation.y = t * .4; camera.position.set(Math.sin(t * .2) * 7, 3.5, Math.cos(t * .2) * 7); camera.lookAt(0, .8, 0); }
+function overlay(t) { const k = seg(t, .6, 1.2) * (1 - seg(t, 6.4, 7)); if (k) txt("Título do vídeo", .5, .14, { a: k, size: 76 }); }
+/* ===== PLAYER E EXPORTAÇÃO (fixo) ===== */
+let t = 0, on = false, ac, bus, vo, vs, c0 = 0, f0 = 0; const fmt = s => `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, "0")}`, mf = m => 440 * 2 ** ((m - 69) / 12);
+function frame(x, s) { const k = s || Math.min(1, 1280 / Math.max(CFG.W, CFG.H)); if (R.domElement.width !== Math.round(CFG.W * k)) R.setSize(CFG.W * k, CFG.H * k, false); renderAt(x); R.render(scene, camera); cx.drawImage(R.domElement, 0, 0, CFG.W, CFG.H); overlay(x); }
+function tone(a, d, s, f, l, ty, v, f2) { const o = a.createOscillator(), g = a.createGain(); o.type = ty; o.frequency.setValueAtTime(f, s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, s + l); g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + .01); g.gain.exponentialRampToValueAtTime(1e-4, s + l); o.connect(g).connect(d); o.start(s); o.stop(s + l + .05); }
+function hiss(a, d, s, l, f1, f2, v) { const b = a.createBuffer(1, a.sampleRate * l, a.sampleRate), q = b.getChannelData(0); for (let i = 0; i < q.length; i++) q[i] = Math.random() * 2 - 1; const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); n.buffer = b; f.type = "bandpass"; f.frequency.setValueAtTime(f1, s); f.frequency.exponentialRampToValueAtTime(f2, s + l); g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + l * .4); g.gain.linearRampToValueAtTime(0, s + l); n.connect(f).connect(g).connect(d); n.start(s); }
+const SFX = { whoosh: (a, d, s) => hiss(a, d, s, .55, 400, 3000, .35), pop: (a, d, s) => tone(a, d, s, 520, .18, "sine", .5, 880), click: (a, d, s) => tone(a, d, s, 1800, .05, "square", .12), rise: (a, d, s) => tone(a, d, s, 220, .9, "sawtooth", .12, 880), chime: (a, d, s) => [0, 4, 7].forEach((n, i) => tone(a, d, s + i * .06, mf(84 + n), 1.2, "sine", .18)), thud: (a, d, s) => tone(a, d, s, 120, .35, "sine", .7, 45) };
+function sched(a, d, from, t0) { const at = x => t0 + x - from, E = CFG.DUR, M = MUSIC; if (CFG.SFX) CUES.forEach(c => c.t >= from && SFX[c.k]?.(a, d, at(c.t))); if (!CFG.MUSIC) return;
+  const g = a.createGain(); g.gain.value = M.vol * (vo ? .35 : 1); g.connect(d); g.gain.setValueAtTime(g.gain.value, at(Math.max(from, E - 1.5))); g.gain.linearRampToValueAtTime(0, at(E)); const b = 60 / M.bpm;
+  for (let i = Math.ceil(from / b); i * b < E; i++) { const s = i * b, ch = M.chords[(s / (b * 4) | 0) % M.chords.length]; if (i % 4 == 0) ch.forEach(n => tone(a, g, at(s), mf(M.root + n), b * 3.8, M.pad, .035)); tone(a, g, at(s), mf(M.root - 12 + ch[0]), b * .8, "sine", .22); tone(a, g, at(s + b / 2), mf(M.root + 12 + ch[(i * 2 + 1) % ch.length]), b / 2, M.lead, .06); if (M.drums) i % 2 ? hiss(a, g, at(s), .12, 5000, 7000, .1) : tone(a, g, at(s), 110, .22, "sine", .45, 40); } }
+const ui = () => { $("seek").value = t / CFG.DUR; $("time").textContent = fmt(t) + " / " + fmt(CFG.DUR); $("play").textContent = on ? "❚❚ Pausar" : "▶ Play"; };
+const stop = () => { bus?.disconnect(); bus = null; try { vs?.stop(); } catch (e) {} vs = null; };
+const start = () => { ac ??= new AudioContext(); ac.resume(); bus = ac.createGain(); bus.connect(ac.destination); c0 = ac.currentTime + .05; f0 = t; sched(ac, bus, t, c0); if (vo) { vs = ac.createBufferSource(); vs.buffer = vo; vs.connect(bus); vs.start(c0, t); } };
+const loop = () => { if (!on) return; t = f0 + ac.currentTime - c0; if (t >= CFG.DUR) { t = CFG.DUR; on = false; stop(); } frame(Math.max(0, t)); ui(); requestAnimationFrame(loop); };
+$("play").onclick = () => { if (on) { on = false; stop(); } else { if (t >= CFG.DUR) t = 0; on = true; start(); loop(); } ui(); };
+$("seek").oninput = e => { t = e.target.value * CFG.DUR; if (on) { stop(); start(); } frame(t); ui(); };
+const useVO = async b => { ac ??= new AudioContext(); vo = await ac.decodeAudioData(b); CFG.DUR = vo.duration; window.onDuration?.(CFG.DUR); $("exp").disabled = false; $("msg").textContent = "Narração carregada: " + fmt(CFG.DUR); t = 0; frame(0); ui(); };
+if (CFG.VO) { $("voL").hidden = false; $("exp").disabled = true; $("msg").textContent = "Carregando a narração…";
+  (async () => { try { let u = CFG.VOID && "/_blob/" + CFG.VOID; if (!u) { const A = await window.claude?.use?.("assets"), L = A && (await A.list()).assets.filter(a => /^(video|audio)\//.test(a.contentType)); u = L?.length && L[L.length - 1].url; } if (!u) throw 0; const r = await fetch(u); if (!r.ok) throw 0; await useVO(await r.arrayBuffer()); } catch (e) { if (!vo) $("msg").textContent = "Carregue o MP3 da narração (botão acima)."; } })(); }
+$("vo").onchange = async e => useVO(await e.target.files[0].arrayBuffer());
+$("exp").onclick = async () => { if (on) $("play").click(); $("exp").disabled = true; const N = Math.round(CFG.DUR * CFG.FPS), sr = 48000; let blob, ext = "mp4";
+  try { let au = null; if (CFG.MUSIC || CFG.SFX || vo) { const o = new OfflineAudioContext(2, Math.ceil(sr * CFG.DUR), sr); sched(o, o.destination, 0, 0); if (vo) { const s = o.createBufferSource(); s.buffer = vo; s.connect(o.destination); s.start(); } au = await o.startRendering(); }
+    try { const { Muxer, ArrayBufferTarget } = await import("https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.mjs"); let vc, acf;
+      for (const c of ["avc1.640033", "avc1.4d0033", "avc1.42003e"]) if ((await VideoEncoder.isConfigSupported({ codec: c, width: CFG.W, height: CFG.H })).supported) { vc = { codec: c, width: CFG.W, height: CFG.H, bitrate: 1e7, framerate: CFG.FPS }; break; } if (!vc) throw 0;
+      if (au) for (const c of ["mp4a.40.2", "opus"]) if (window.AudioEncoder && (await AudioEncoder.isConfigSupported({ codec: c, sampleRate: sr, numberOfChannels: 2, bitrate: 16e4 })).supported) { acf = { codec: c, sampleRate: sr, numberOfChannels: 2, bitrate: 16e4 }; break; }
+      const mx = new Muxer({ target: new ArrayBufferTarget(), fastStart: "in-memory", video: { codec: "avc", width: CFG.W, height: CFG.H }, ...(acf && { audio: { codec: acf.codec == "opus" ? "opus" : "aac", sampleRate: sr, numberOfChannels: 2 } }) });
+      const ve = new VideoEncoder({ output: (c, m) => mx.addVideoChunk(c, m), error: e => { throw e; } }); ve.configure(vc);
+      for (let i = 0; i < N; i++) { frame(i / CFG.FPS, 1); const f = new VideoFrame(out, { timestamp: i * 1e6 / CFG.FPS | 0, duration: 1e6 / CFG.FPS | 0 }); ve.encode(f, { keyFrame: i % 60 == 0 }); f.close(); while (ve.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 2)); if (i % 10 == 0) { $("msg").textContent = `Exportando… ${i * 100 / N | 0}%`; await new Promise(r => setTimeout(r)); } }
+      await ve.flush(); if (acf) { const ae = new AudioEncoder({ output: (c, m) => mx.addAudioChunk(c, m), error: e => { throw e; } }); ae.configure(acf); const L = au.getChannelData(0), Rc = au.getChannelData(1);
+        for (let i = 0; i < au.length; i += 1024) { const n = Math.min(1024, au.length - i), d = new Float32Array(n * 2); d.set(L.subarray(i, i + n)); d.set(Rc.subarray(i, i + n), n); const a = new AudioData({ format: "f32-planar", sampleRate: sr, numberOfFrames: n, numberOfChannels: 2, timestamp: i / sr * 1e6 | 0, data: d }); ae.encode(a); a.close(); } await ae.flush(); }
+      mx.finalize(); blob = new Blob([mx.target.buffer], { type: "video/mp4" });
+    } catch (e) { const st = out.captureStream(CFG.FPS), a2 = new AudioContext(), d = a2.createMediaStreamDestination(); if (au) { const s = a2.createBufferSource(); s.buffer = au; s.connect(d); s.start(a2.currentTime + .1); } d.stream.getAudioTracks().forEach(k => st.addTrack(k));
+      const mime = ["video/mp4", "video/webm"].find(m => MediaRecorder.isTypeSupported(m)), rec = new MediaRecorder(st, { mimeType: mime, videoBitsPerSecond: 1e7 }), parts = []; ext = mime.includes("mp4") ? "mp4" : "webm"; rec.ondataavailable = e => parts.push(e.data);
+      const done = new Promise(r => rec.onstop = r), t0 = a2.currentTime + .1; rec.start(); while (a2.currentTime - t0 < CFG.DUR) { frame(Math.max(0, a2.currentTime - t0), 1); $("msg").textContent = "Gravando em tempo real…"; await new Promise(r => requestAnimationFrame(r)); } rec.stop(); await done; blob = new Blob(parts, { type: mime }); }
+    const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = CFG.NAME + "." + ext; $("msg").innerHTML = `Pronto: <a href="${u}" download="${CFG.NAME}.${ext}">baixar ${CFG.NAME}.${ext}</a>. Se não baixar, use o menu do vídeo abaixo.`; $("res").innerHTML = `<video src="${u}" controls></video>`; try { a.click(); } catch (e) {}
+  } catch (e) { console.error(e); $("msg").textContent = "A exportação falhou. Tente no Chrome do computador."; } $("exp").disabled = false; frame(t); };
+document.fonts.ready.then(() => frame(t)); frame(0); ui();
+</script></body></html>
