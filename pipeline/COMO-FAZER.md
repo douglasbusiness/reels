@@ -18,7 +18,7 @@ export CHROME_PATH=$(ls /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head 
 - Última linha SEMPRE: `Segue o perfil para não perder nenhuma dica e salva esse vídeo.`
 
 ## 2. Voz (grátis)
-`python3 -I pipeline/narrar.py fala.txt narracao.mp3 homem` (voz 1; `mulher` = voz 6). Gera também `narracao.mp3.tempos.json`.
+`python3 -I pipeline/narrar.py fala.txt narracao.mp3 homem` (voz 1; `mulher` = voz 6). Gera também `narracao.mp3.tempos.json`. Rode uma narração por vez (o script usa um arquivo temporário fixo).
 
 ## 3. Bonecos 2D (Fábrica)
 - Pasta `/root/fabrica-studio/videos/<slug>/` com `narracao.mp3` e `roteiro.txt` (formato no MODELOS.md da skill). Cabeçalho com `formato: 9:16`, `legendas: nao` (a legenda é do Remotion), `estilo:` variando entre emerald/ember/arctic/sakura/retro.
@@ -34,7 +34,7 @@ export CHROME_PATH=$(ls /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head 
 
 ## 5. Montagem (Remotion) + legendas CapCut
 - `public/base.mp4` (Fábrica), `public/cenaN.mp4` (3D), `python3 pipeline/gera_legendas.py fala.txt narracao.mp3.tempos.json pipeline/remotion/public/legendas.json`.
-- Props: `{"dur": <duração do base.mp4>, "cenas3d": [{"src":"cena1.mp4","from":<s>,"dur":<s>}], "estilo": "verde|amarelo|caixa|neon", "fimLegenda": <início da última linha>}`. Variar o `estilo` de legenda em cada vídeo.
+- Props: `{"dur": <duração do base.mp4>, "cenas3d": [{"src":"cena1.mp4","from":<s>,"dur":<s>}], "estilo": "verde|amarelo|caixa|neon|rosa|fogo", "fimLegenda": <início da última linha>, "gancho": {"l1":"<LINHA 1>","l2":"<LINHA 2>","cor":"#hex","ate":<fim da 1ª fala>}}`. Variar o `estilo` de legenda em cada vídeo. O `gancho` escreve a promessa grande na tela desde o 1º quadro (a cena `titulo` da Fábrica começa escura).
 - `npx remotion render src/index.jsx Reel out/reel.mp4 --props=props.json --concurrency=1 --offthreadvideo-cache-size-in-bytes=300000000 --offthreadvideo-threads=1 --browser-executable=$CHROME_PATH`
 - Comprimir: `ffmpeg -i out/reel.mp4 -c:v libx264 -crf 23 -preset veryfast -c:a aac -b:a 160k -movflags +faststart final.mp4`. Conferir 3 quadros antes de publicar.
 
@@ -54,7 +54,7 @@ export CHROME_PATH=$(ls /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head 
 - Dados de 29/11: pulo nos primeiros 3 s de 38–62% e tempo médio assistido de só 6–8 s. Por isso:
   - A PRIMEIRA cena (0–3 s) tem que ter a promessa escrita grande na tela desde o 1º quadro (modelo `frase` ou `titulo`, ou cena 3D com o texto do gancho) — nunca tela escura ou rosto sem texto.
   - Gancho falado em até 8 palavras; nada de introdução.
-- Capa: `python3 pipeline/capa.py <cena3d.mp4> <segundo> "<LINHA 1>" "<LINHA 2>" prontos/<mesmo nome>.jpg "<cor>"` (texto curto, cor do estilo do vídeo). Salvar a .jpg ao lado do .mp4 em prontos/.
+- Capa: `python3 pipeline/capa.py <cena3d.mp4> <segundo (0 = sem os textos da cena)> "<LINHA 1>" "<LINHA 2>" prontos/<mesmo nome>.jpg "<cor>"` (texto curto, cor do estilo do vídeo). Salvar a .jpg ao lado do .mp4 em prontos/.
 - Na publicação: mover também a .jpg para videos/ e passar `cover_url` = `https://douglasbusiness.github.io/reels/videos/<nome>.jpg` no create_video_post.
 
 ## 9. Carrosséis (2–3 por semana)

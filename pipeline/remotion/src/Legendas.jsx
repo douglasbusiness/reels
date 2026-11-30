@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 // Estilos de legenda dinâmica (estilo CapCut). Varie o estilo a cada vídeo para não repetir.
 export const ESTILOS = {
   verde:   { fonte: "Arial Black, Arial, sans-serif", tam: 92, base: "#FFFFFF", ativa: "#2BFF88", chave: "#FFD400", contorno: "#000", topo: "62%", caixa: null, anim: "pulo" },
-  amarelo: { fonte: "Impact, Arial Black, sans-serif", tam: 104, base: "#FFFFFF", ativa: "#FFE600", chave: "#FF3B3B", contorno: "#000", topo: "58%", caixa: null, anim: "zoom" },
+  amarelo: { fonte: "Impact, Arial Black, sans-serif", tam: 104, base: "#FFFFFF", ativa: "#FFE600", chave: "#FF3B3B", contorno: "#000", topo: "68%", caixa: null, anim: "zoom" },
   caixa:   { fonte: "Arial Black, Arial, sans-serif", tam: 82, base: "#FFFFFF", ativa: "#111111", chave: "#111111", contorno: "transparent", topo: "66%", caixa: "#FFD400", anim: "pulo" },
+  rosa:    { fonte: "Arial Black, Arial, sans-serif", tam: 90, base: "#FFFFFF", ativa: "#FF5FA2", chave: "#FFE45C", contorno: "#2A0016", topo: "68%", caixa: null, anim: "zoom" },
+  fogo:    { fonte: "Impact, Arial Black, sans-serif", tam: 98, base: "#FFF3E0", ativa: "#FFFFFF", chave: "#FFFFFF", contorno: "#3A1300", topo: "68%", caixa: "#FF6A13", anim: "balanco" },
   neon:    { fonte: "Verdana, Arial Black, sans-serif", tam: 86, base: "#E9E3FF", ativa: "#00E5FF", chave: "#FF4FD8", contorno: "#1A0B33", topo: "60%", caixa: null, anim: "balanco" },
 };
 const DESTAQUES = /^(r\$|verba|venda|vendas|escala|método|lucro|criativo|criativos|funil|oferta|cpa|ctr|ticket|dinheiro|prejuízo|segue|salva|erro|regra)/i;
