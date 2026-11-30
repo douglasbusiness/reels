@@ -3,3 +3,4 @@
 - 2026-11-29 — Escala diária e escala progressiva (Seleta) — videos/2026-11-29-escala-diaria.mp4
 - 2026-11-29 (noite) — Diagnóstico do funil: os 4 pontos (CTR, página, checkout, custo por venda) — videos/2026-11-29-diagnostico-funil.mp4
 - 2026-11-30 (manhã) — Meta pausa regra que deixaria anunciante como único responsável por criativos com IA — videos/2026-11-30-manha-regra-meta-pausada.mp4
+- 2026-11-30 (tarde) — Estrutura 1-1-3 para testar oferta (3 campanhas, 9 criativos, 48h) — videos/2026-11-30-tarde-estrutura-1-1-3.mp4 — Reel de teste
