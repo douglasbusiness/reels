@@ -7,4 +7,5 @@
 - 2026-11-30 (noite) — Ticket médio: order bumps e upsells para aumentar o valor de cada cliente — videos/2026-11-30-noite-ticket-medio.mp4
 - 2026-12-01 (manhã) — Meta coloca a IA Muse numa conversa própria no Direct do Instagram — videos/2026-12-01-manha-muse-ia-instagram.mp4
 - 2026-12-01 (tarde) — Os 3 números que dizem se o anúncio dá lucro (CTR, finalização de compra, CPA pelo ticket) — videos/2026-12-01-tarde-3-numeros-do-lucro.mp4 — Reel de teste
+- 2026-12-01 (noite) — Mecanismo único: como o produto entrega o resultado (fórmula da oferta) — videos/2026-12-01-noite-mecanismo-unico.mp4
 - 2026-12-01 — carrossel — Onde o dinheiro está vazando: diagnóstico do funil em 5 passos — carrosseis/2026-12-01-onde-o-dinheiro-vaza/ (8 slides, azul)
