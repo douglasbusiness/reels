@@ -2,7 +2,7 @@
 import sys, re, subprocess, soundfile as sf, numpy as np
 import os
 from kokoro_onnx import Kokoro
-PRONUNCIA = {r"\bCTR\b": "cê tê érre", r"\bCPA\b": "cê pê á", r"\bROAS\b": "róas", r"\bIC\b": "finalização de compra", r"\bCPM\b": "cê pê ême", r"\bCPC\b": "cê pê cê", r"\bDM\b": "dê ême"}
+PRONUNCIA = {r"\bCTR\b": "cê tê érre", r"\bCPA\b": "cê pê á", r"\bROAS\b": "róas", r"\bIC\b": "finalização de compra", r"\bCPM\b": "cê pê ême", r"\bCPC\b": "cê pê cê", r"\bDM\b": "dê ême", r"\bUTMs\b": "u tê emes"}
 VOZES = {"homem": ("pm_alex:0.6,pm_santa:0.4", 1.05), "mulher": ("pf_dora:0.7,af_heart:0.3", 1.05)}
 k = Kokoro(os.path.expanduser("~/tts/") + "kokoro-v1.0.onnx", os.path.expanduser("~/tts/") + "voices-v1.0.bin")
 linhas = [l for l in open(sys.argv[1], encoding="utf-8").read().splitlines() if l.strip() and not l.startswith(("Cena:", "Contexto da amostra:"))]

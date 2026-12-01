@@ -6,7 +6,7 @@ const Fade = ({ src, n }) => { const f = useCurrentFrame(); const o = interpolat
 // gancho: {l1, l2, cor, ate} → promessa escrita grande desde o 1º quadro (regra de retenção)
 const Gancho = ({ g }) => { const f = useCurrentFrame(); const n = Math.round(g.ate * 30); const o = interpolate(f, [n - 8, n], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }); const s = 1 + f / n * .06;
   const st = { fontFamily: "Arial Black, Arial, sans-serif", fontWeight: 900, textTransform: "uppercase", textAlign: "center", lineHeight: 1.05, WebkitTextStroke: "12px #000", paintOrder: "stroke fill", textShadow: "0 10px 0 rgba(0,0,0,.6)" };
-  return <AbsoluteFill style={{ opacity: o, background: "rgba(0,0,0,.45)", justifyContent: "center", alignItems: "center", paddingBottom: 380 }}>
+  return <AbsoluteFill style={{ opacity: o, background: `rgba(0,0,0,${g.fundo ?? .45})`, justifyContent: "center", alignItems: "center", paddingBottom: 380 }}>
     <div style={{ transform: `scale(${s})`, width: "88%" }}><div style={{ ...st, fontSize: 96, color: "#fff" }}>{g.l1}</div><div style={{ ...st, fontSize: 124, color: g.cor, marginTop: 14 }}>{g.l2}</div></div></AbsoluteFill>; };
 export const Reel = ({ cenas3d, estilo, fimLegenda, gancho }) => {
   const f = useCurrentFrame();
