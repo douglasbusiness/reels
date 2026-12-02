@@ -9,3 +9,4 @@
 - 2026-12-01 (tarde) — Os 3 números que dizem se o anúncio dá lucro (CTR, finalização de compra, CPA pelo ticket) — videos/2026-12-01-tarde-3-numeros-do-lucro.mp4 — Reel de teste
 - 2026-12-01 (noite) — Mecanismo único: como o produto entrega o resultado (fórmula da oferta) — videos/2026-12-01-noite-mecanismo-unico.mp4
 - 2026-12-01 — carrossel — Onde o dinheiro está vazando: diagnóstico do funil em 5 passos — carrosseis/2026-12-01-onde-o-dinheiro-vaza/ (8 slides, azul)
+- 2026-12-02 (manhã) — Compras de fim de ano pelas redes: 37% acham presentes nas redes (pesquisa Ipsos/Meta) — videos/2026-12-02-manha-meta-compras-fim-de-ano.mp4
