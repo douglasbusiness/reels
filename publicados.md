@@ -13,3 +13,4 @@
 - 2026-12-02 (tarde) — Quando desligar (e quando não desligar) um anúncio — videos/2026-12-02-tarde-quando-desligar-anuncio.mp4 — Reel de teste
 - 2026-12-02 (noite) — Checklist de 7 pontos antes de subir campanha no Meta Ads — videos/2026-12-02-noite-checklist-antes-de-subir.mp4
 - 2026-12-03 (manhã) — WhatsApp libera agendamento de mensagens (individual e grupos, até 14 dias) — videos/2026-12-03-manha-whatsapp-agendar-mensagens.mp4
+- 2026-12-03 (tarde) — 4 erros que fazem você escalar no prejuízo — videos/2026-12-03-tarde-erros-ao-escalar.mp4 — Reel de teste
