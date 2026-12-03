@@ -12,3 +12,4 @@
 - 2026-12-02 (manhã) — Compras de fim de ano pelas redes: 37% acham presentes nas redes (pesquisa Ipsos/Meta) — videos/2026-12-02-manha-meta-compras-fim-de-ano.mp4
 - 2026-12-02 (tarde) — Quando desligar (e quando não desligar) um anúncio — videos/2026-12-02-tarde-quando-desligar-anuncio.mp4 — Reel de teste
 - 2026-12-02 (noite) — Checklist de 7 pontos antes de subir campanha no Meta Ads — videos/2026-12-02-noite-checklist-antes-de-subir.mp4
+- 2026-12-03 (manhã) — WhatsApp libera agendamento de mensagens (individual e grupos, até 14 dias) — videos/2026-12-03-manha-whatsapp-agendar-mensagens.mp4
