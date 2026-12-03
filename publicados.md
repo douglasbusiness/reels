@@ -15,3 +15,4 @@
 - 2026-12-03 (manhã) — WhatsApp libera agendamento de mensagens (individual e grupos, até 14 dias) — videos/2026-12-03-manha-whatsapp-agendar-mensagens.mp4
 - 2026-12-03 (tarde) — 4 erros que fazem você escalar no prejuízo — videos/2026-12-03-tarde-erros-ao-escalar.mp4 — Reel de teste
 - 2026-12-03 — carrossel — Escalar sem prejuízo: passo a passo da escala diária e progressiva — carrosseis/2026-12-03-escalar-sem-prejuizo/ (8 slides, amarelo) — media id 18101325599661941
+- 2026-12-03 (noite) — Criativo que vende: as 5 partes (gancho, problema, mecanismo, prova e chamada) — videos/2026-12-03-noite-criativo-que-vende.mp4
