@@ -17,4 +17,4 @@
 - 2026-12-03 — carrossel — Escalar sem prejuízo: passo a passo da escala diária e progressiva — carrosseis/2026-12-03-escalar-sem-prejuizo/ (8 slides, amarelo) — media id 18101325599661941
 - 2026-12-03 (noite) — Criativo que vende: as 5 partes (gancho, problema, mecanismo, prova e chamada) — videos/2026-12-03-noite-criativo-que-vende.mp4
 - 2026-12-04 (manhã) — Instagram vai limitar alcance de conteúdo realista feito com IA sem aviso (agora também fotos) — videos/2026-12-04-manha-instagram-ia-sem-aviso.mp4 — NÃO PUBLICADO: erro de login do Instagram no Windsor (sessão invalidada)
-- 2026-12-04 (tarde) — Não desligue esses anúncios: campanhas como ecossistema (finalização até 10% do ticket, CPA um pouco acima, ROAS 1,5 com volume) — videos/2026-12-04-tarde-nao-desligue-esses-anuncios.mp4 — Reel de teste
+- 2026-12-04 (tarde) — Não desligue esses anúncios: campanhas como ecossistema (finalização até 10% do ticket, CPA um pouco acima, ROAS 1,5 com volume) — videos/2026-12-04-tarde-nao-desligue-esses-anuncios.mp4 — NÃO PUBLICADO: erro de login do Instagram no Windsor (sessão invalidada)
