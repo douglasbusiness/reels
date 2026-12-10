@@ -26,7 +26,7 @@ export CHROME_PATH=$(ls /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head 
 
 ## 4. Cenas 3D (Studio 3D)
 - 1 ou 2 trechos de 8–15 s por vídeo. Copiar o MOTOR da skill studio-3d-rapido, CFG 1080×1920, MUSIC/SFX false, DUR = duração do trecho, e no bloco CENA:
-  - `boneco3d.js` (boneco 3D no computador analisando métricas) e/ou cenas como `exemplo-cena3d-barras.js`.
+  - `boneco3d.js` (boneco 3D no computador analisando métricas; `titulo:` muda o texto do topo da tela) e/ou cenas como `exemplo-cena3d-barras.js`.
   - Terminar a CENA com `window.renderFrame = x => frame(x, 1); window.DUR3D = <dur>;` e sem legenda própria.
 - Para renderizar sem internet: importmap apontando para `/three/...` (link simbólico para `/root/fabrica-studio/node_modules/three`), servir a pasta com `python3 -m http.server 8765` e rodar
   `node pipeline/render3d.mjs http://localhost:8765/local.html frames 30` → `ffmpeg -framerate 30 -i frames/f%05d.jpg -c:v libx264 -pix_fmt yuv420p cena3d.mp4`.

@@ -10,8 +10,8 @@ export const ESTILOS = {
   neon:    { fonte: "Verdana, Arial Black, sans-serif", tam: 86, base: "#E9E3FF", ativa: "#00E5FF", chave: "#FF4FD8", contorno: "#1A0B33", topo: "60%", caixa: null, anim: "balanco" },
 };
 const DESTAQUES = /^(r\$|verba|venda|vendas|escala|método|lucro|criativo|criativos|funil|oferta|cpa|ctr|ticket|dinheiro|prejuízo|segue|salva|erro|regra)/i;
-export const Legendas = ({ arquivo, estilo = "verde" }) => {
-  const E = ESTILOS[estilo] || ESTILOS.verde;
+export const Legendas = ({ arquivo, estilo = "verde", topo }) => {
+  const E = { ...(ESTILOS[estilo] || ESTILOS.verde), ...(topo ? { topo } : {}) };
   const f = useCurrentFrame(), { fps } = useVideoConfig(), t = f / fps;
   const [g, setG] = useState(null); const [h] = useState(() => delayRender());
   useEffect(() => { fetch(staticFile(arquivo)).then(r => r.json()).then(d => { setG(d); continueRender(h); }); }, []);
