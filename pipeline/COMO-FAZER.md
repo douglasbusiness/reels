@@ -34,7 +34,7 @@ export CHROME_PATH=$(ls /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head 
 
 ## 5. Montagem (Remotion) + legendas CapCut
 - `public/base.mp4` (Fábrica), `public/cenaN.mp4` (3D), `python3 pipeline/gera_legendas.py fala.txt narracao.mp3.tempos.json pipeline/remotion/public/legendas.json`.
-- Props: `{"dur": <duração do base.mp4>, "cenas3d": [{"src":"cena1.mp4","from":<s>,"dur":<s>}], "estilo": "verde|amarelo|caixa|neon|rosa|fogo", "fimLegenda": <início da última linha>, "gancho": {"l1":"<LINHA 1>","l2":"<LINHA 2>","cor":"#hex","ate":<fim da 1ª fala>}}`. Variar o `estilo` de legenda em cada vídeo. O `gancho` escreve a promessa grande na tela desde o 1º quadro (a cena `titulo` da Fábrica começa escura).
+- Props: `{"dur": <duração do base.mp4>, "cenas3d": [{"src":"cena1.mp4","from":<s>,"dur":<s>}], "estilo": "verde|amarelo|caixa|neon|rosa|fogo", "fimLegenda": <início da última linha>, "gancho": {"l1":"<LINHA 1>","l2":"<LINHA 2>","cor":"#hex","ate":<fim da 1ª fala>}}`. Variar o `estilo` de legenda em cada vídeo. Opcional: `"topoLegenda": "71%"` desce a legenda para não bater nos textos das cenas da Fábrica (que ficam por volta de 63% da altura). O `gancho` escreve a promessa grande na tela desde o 1º quadro (a cena `titulo` da Fábrica começa escura).
 - `npx remotion render src/index.jsx Reel out/reel.mp4 --props=props.json --concurrency=1 --offthreadvideo-cache-size-in-bytes=300000000 --offthreadvideo-threads=1 --browser-executable=$CHROME_PATH`
 - Comprimir: `ffmpeg -i out/reel.mp4 -c:v libx264 -crf 23 -preset veryfast -c:a aac -b:a 160k -movflags +faststart final.mp4`. Conferir 3 quadros antes de publicar.
 
