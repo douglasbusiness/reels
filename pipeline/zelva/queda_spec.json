@@ -1,0 +1,22 @@
+[
+ {"plano":"quadro","quadro":"O GERENCIADOR|CAIU","ed":"explica","he":"alarme","he_r":{"sobrancelha":"surpresa","boca":"a","palpebra":"aberta"}},
+ {"plano":"close_he","ed":"explica","he":"alarme","he_r":{"sobrancelha":"triste","boca":"o","palpebra":"aberta"}},
+ {"plano":"medio_ed","ed":"explica2","he":"triste","ed_r":{"sobrancelha":"triste","boca":0}},
+ {"plano":"quadro","quadro":"ALTA|INTERRUPÇÃO","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"quadro","quadro":"CAIU|0H50","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"quadro","quadro":"RELATÓRIOS|3H54","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"quadro","quadro":"CRIAR E EDITAR|4H19","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"dois","ed":"mostra","he":"pensa","ed_olha":"he","he_r":{"sobrancelha":"brava","boca":0}},
+ {"plano":"close_ed","ed":"pensa","ed_r":{"sobrancelha":"brava","boca":0}},
+ {"plano":"quadro","quadro":"ENTREGA|SEM ERRO LISTADO","ed":"explica"},
+ {"plano":"medio_ed","ed":"explica2","ed_r":{"sobrancelha":"contente_alta","boca":0,"palpebra":"aberta"}},
+ {"plano":"geral","ed":"explica","he":"escuta","he_r":{"sobrancelha":"contente","boca":0}},
+ {"plano":"quadro","quadro":"1. NÃO DESLIGUE|NO DESESPERO","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"close_he","ed":"explica","he":"surpreso","he_r":{"sobrancelha":"surpresa","boca":"o","palpebra":"aberta"}},
+ {"plano":"quadro","quadro":"2. NÃO SUBA|CAMPANHA","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"medio_ed","ed":"mostra","ed_r":{"sobrancelha":"contente","boca":0}},
+ {"plano":"quadro","quadro":"3. JULGUE|OS 7 DIAS","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"dois","ed":"explica2","he":"escuta","ed_olha":"he","he_r":{"sobrancelha":"contente","boca":"sorriso"}},
+ {"plano":"close_ed","ed":"aponta","ed_r":{"sobrancelha":"contente","boca":"sorriso"}},
+ {"plano":"geral","ed":"acena","he":"acena","ed_r":{"sobrancelha":"contente","boca":"sorriso"},"he_r":{"sobrancelha":"contente","boca":"sorriso"},"quadro":"SEGUE E|SALVA"}
+]

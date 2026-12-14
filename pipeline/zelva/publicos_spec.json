@@ -1,0 +1,23 @@
+[
+ {"plano":"quadro","quadro":"QUASE NINGUÉM|CONFIGURA ISSO","ed":"explica","he":"surpreso","he_r":{"sobrancelha":"surpresa","boca":"o","palpebra":"aberta"}},
+ {"plano":"medio_ed","ed":"explica2","he":"escuta","ed_r":{"sobrancelha":"contente","boca":0}},
+ {"plano":"dois","ed":"mostra","he":"pensa","ed_olha":"he","he_r":{"sobrancelha":"brava","boca":0}},
+ {"plano":"quadro","quadro":"ENGAJADO|OU CLIENTE?","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"close_ed","ed":"explica","ed_r":{"sobrancelha":"contente_alta","boca":0,"palpebra":"aberta"}},
+ {"plano":"quadro","quadro":"PÁGINA + CONTEÚDO|+ FINALIZAÇÃO","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"quadro","quadro":"180|DIAS","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"close_he","ed":"explica","he":"surpreso","he_r":{"sobrancelha":"surpresa","boca":"a","palpebra":"aberta"}},
+ {"plano":"quadro","quadro":"LEADS|QUALIFICADOS","ed":"mostra"},
+ {"plano":"geral","ed":"explica2","he":"escuta","he_r":{"sobrancelha":"contente","boca":0}},
+ {"plano":"medio_ed","ed":"mostra","ed_r":{"sobrancelha":"contente","boca":0}},
+ {"plano":"dois","ed":"explica","he":"pensa","ed_olha":"he","he_r":{"sobrancelha":"brava","boca":0}},
+ {"plano":"quadro","quadro":"CLIENTES DE|ALTO VALOR","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"quadro","quadro":"ATUALIZE A CADA|30 DIAS","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"close_he","ed":"explica","he":"alarme","he_r":{"sobrancelha":"triste","boca":"triste"}},
+ {"plano":"medio_ed","ed":"pensa","ed_r":{"sobrancelha":"brava","boca":0}},
+ {"plano":"quadro","quadro":"DETALHAMENTO|SEGMENTOS","ed":"aponta","ed_olha":"quadro"},
+ {"plano":"geral","ed":"explica2","he":"escuta","he_r":{"sobrancelha":"contente","boca":"sorriso"}},
+ {"plano":"quadro","quadro":"PÚBLICO|ABERTO","ed":"mostra"},
+ {"plano":"close_ed","ed":"aponta","ed_r":{"sobrancelha":"contente","boca":"sorriso"}},
+ {"plano":"geral","ed":"acena","he":"acena","ed_r":{"sobrancelha":"contente","boca":"sorriso"},"he_r":{"sobrancelha":"contente","boca":"sorriso"},"quadro":"SEGUE E|SALVA"}
+]
