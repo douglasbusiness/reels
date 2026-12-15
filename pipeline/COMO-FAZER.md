@@ -1,6 +1,6 @@
 # Como fazer um Reel
 
-> **ESTILO ATUAL: "Mundo 3D"** (pedido do Douglas em 15/12/2026). Siga `pipeline/mundo3d/GUIA.md` para roteiro, voz, animação, som e capa.
+> **ESTILO ATUAL: "Mundo 3D"** (pedido do Douglas em 15/12/2026; ele viu o 1º Reel, "5 colunas que mostram o lucro", e APROVOU: todos os próximos vídeos são assim). Siga `pipeline/mundo3d/GUIA.md` para roteiro, voz, animação, som e capa.
 > Deste arquivo continuam valendo as seções 6 (publicar), 7 (prontos), 9 (carrosséis), 10 (aprendizados) e a agenda no fim da seção 11.
 > As seções 0 a 5 e 8 descrevem o estilo antigo "Escala diária" e ficam só como histórico.
 
