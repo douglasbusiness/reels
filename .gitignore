@@ -2,3 +2,6 @@ pipeline/remotion/node_modules/
 pipeline/remotion/public/
 pipeline/remotion/out/
 pipeline/remotion/props.json
+pipeline/mundo3d/node_modules/
+pipeline/mundo3d/*/voz.wav
+pipeline/mundo3d/*/sons.json

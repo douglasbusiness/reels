@@ -1,4 +1,10 @@
-# Como fazer um Reel (método aprovado pelo Douglas)
+# Como fazer um Reel
+
+> **ESTILO ATUAL: "Mundo 3D"** (pedido do Douglas em 15/12/2026). Siga `pipeline/mundo3d/GUIA.md` para roteiro, voz, animação, som e capa.
+> Deste arquivo continuam valendo as seções 6 (publicar), 7 (prontos), 9 (carrosséis), 10 (aprendizados) e a agenda no fim da seção 11.
+> As seções 0 a 5 e 8 descrevem o estilo antigo "Escala diária" e ficam só como histórico.
+
+# Estilo antigo: "Escala diária"
 
 Estilo aprovado: Reel "Escala diária" (`videos/2026-11-29-escala-diaria.mp4`). Tudo em português. 9:16, no mínimo 1 minuto.
 Sempre: Remotion + skill Studio 3D (`anthropic-skills:studio-3d-rapido`) + skill Fábrica de vídeos (`anthropic-skills:fabrica-de-videos`).
@@ -66,7 +72,9 @@ export CHROME_PATH=$(ls /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head 
 - `aprendizados.md` guarda o que funcionou (temas, ganchos, horários). A produção LÊ esse arquivo antes de escolher os temas.
 - Reel de teste: o turno da tarde publica como Trial Reel (`trial_params: {"graduation_strategy": "SS_PERFORMANCE"}`), mostrado primeiro só para não seguidores.
 
-## 11. Estilo: só o modelo "Escala diária" (pedido do Douglas em 15/12/2026)
+## 11. Histórico de estilos
+Em 15/12/2026 à tarde o Douglas escolheu o estilo "Mundo 3D" (ver o topo), que substitui a decisão abaixo, da manhã do mesmo dia.
+
 O Douglas pediu para ESQUECER o estilo Zelva (animação cel 3D, testado em 14 e 15/12) e continuar os Reels como antes:
 Fábrica + cenas 3D + Remotion, seções 1 a 8 deste guia. NÃO usar `pipeline/zelva/` nem a skill animacao-cel-3d.
 Os Reels Zelva não publicados ficam em `arquivados/` (não publicar).
