@@ -9,8 +9,11 @@ slides = json.load(open(sys.argv[1], encoding="utf-8")); out = sys.argv[2]; bg, 
 os.makedirs(out, exist_ok=True)
 B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 def bloco(d, txt, font, x, y, w, cor, esp=1.25):
+    x0, w0 = x, w
     for par in txt.split("\n"):
-        cur = ""
+        cur = ""; x, w = x0, w0
+        if par.startswith("☐ "):  # item de checklist: caixinha colorida, texto alinhado e respiro entre itens
+            y += 22; d.text((x, y), "☐", font=font, fill=ac); par = par[2:]; x += 62; w -= 62
         for pal in par.split():
             t = (cur + " " + pal).strip()
             if d.textlength(t, font=font) > w and cur:
