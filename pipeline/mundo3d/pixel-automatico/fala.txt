@@ -1,0 +1,19 @@
+Seu Pixel pode começar a marcar venda sozinho.
+A Meta está avisando alguns anunciantes que vai ligar os eventos automáticos.
+Funciona assim: um robô com inteligência artificial procura ações no seu site, como uma compra.
+E ele mesmo cria o evento, sem você instalar nada.
+Parece ótimo. Só que a compra criada pelo robô vem sem o valor da venda.
+Ou seja, ele conta que vendeu, mas não conta quanto entrou.
+E número maior no painel nem sempre quer dizer mais dinheiro no bolso.
+O aviso dá trinta dias. Se você não fizer nada, o robô entra sozinho.
+Então vamos montar um semáforo para o seu Pixel, com três luzes.
+Primeiro, abra o Gerenciador de Eventos, entre em configurações e procure eventos automáticos.
+Essa é a luz do aviso.
+Depois, veja se a sua compra já manda o valor e a moeda. Sem isso, o retorno aparece errado.
+Essa é a luz do valor.
+Por último, cada evento novo tem sete dias de revisão. Não quer? Recuse antes do prazo.
+Essa é a luz da revisão.
+E compare sempre as compras do painel com as vendas que caíram na sua conta.
+Parabéns! Você montou o semáforo que protege os seus números.
+Manda para aquele amigo que anuncia e nunca abre o Pixel.
+Segue o perfil para não perder nenhuma dica e salva esse vídeo.
