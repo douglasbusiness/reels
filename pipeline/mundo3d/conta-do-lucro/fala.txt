@@ -1,0 +1,15 @@
+Você vende um produto de quarenta e sete reais e acha que está no lucro.
+Mas cada venda sai por quarenta e cinco reais de anúncio.
+Sobram dois reais. E ainda tem o imposto.
+No fim do mês, a conta não fecha, e você não sabe por quê.
+O problema não era o anúncio. Era a conta do custo por venda.
+Então vamos montar os três blocos da conta do lucro.
+Primeiro, o ticket médio: o preço do produto mais os order bumps e upsells que costumam sair junto.
+Esse é o bloco do ticket.
+Depois, o teto: o custo por venda fica abaixo do ticket médio e ainda deixa lucro depois dos impostos. Na aula, um produto de quarenta e sete reais aguenta uns trinta a trinta e cinco reais por venda.
+Esse é o bloco do teto.
+Por último, o alarme: a finalização de compra custa até dez por cento do ticket. Passou disso e não vendeu, o anúncio está queimando verba.
+Esse é o bloco do alarme.
+Parabéns! Agora você sabe quanto pode pagar por cada venda.
+Manda para aquele amigo que anuncia sem fazer essa conta.
+Segue o perfil para não perder nenhuma dica e salva esse vídeo.
