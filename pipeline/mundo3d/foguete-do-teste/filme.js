@@ -110,9 +110,9 @@ export function montar(M) {
   const cores0 = janelas.map(j => j.material.color.clone()); M.passo(t => { if (t < L(15) || t >= tFim) janelas.forEach((j, i) => j.material.color.copy(cores0[i])); });
   M.etiqueta(P(15, "desliga"), P(15, "nunca") - .04, "ANÚNCIO POR ANÚNCIO", "azul"); M.etiqueta(P(15, "nunca"), L(16) - .04, "NUNCA A CAMPANHA INTEIRA", "vermelho"); M.destaca(15, "anúncio");
   // ===== 16: parabéns, decola! =====
-  M.passo(t => { const u = Math.max(0, t - tFim - .4); lanca.position.y = u * u * 1.6; });
+  M.passo(t => { const u = Math.max(0, t - tFim - .4); lanca.position.y = Math.min(u * u * .55, 2.6); });
   for (let i = 0; i < 4; i++) M.poeira(tFim + .3 + i * .25, X, .25, Z + .3, "#f1f3f7", 22);
-  M.camera(tFim, [1.0, 2.4, 9.8], [1.6, 2.4, -.3], { d: .5 }); M.camera(tFim + 1.0, [1.2, 2.2, 10.0], [1.9, 4.2, -.3], { d: 1.2 });
+  M.camera(tFim, [1.0, 2.4, 9.8], [1.6, 2.4, -.3], { d: .5 }); M.camera(tFim + 1.0, [1.2, 2.4, 10.4], [1.9, 3.2, -.3], { d: 1.2 });
   M.estouro(tFim + .05, P(16, "teste"), "DECOLOU!", 330); M.som(tFim, "vitoria"); M.confete(tFim + .1, X, 2.5, .6, 90); M.confete(tFim + .35, 0, 2.6, 1.0, 70); M.selo(P(16, "teste") + .1, L(17) - .05, "TESTE DE VERDADE", 265); M.destaca(16, "Parabéns", "verdade");
   eu.gira(tFim, .2).faz(tFim, "comemora", "rindo"); [f1, f2, f3].forEach((f, i) => f.faz(tFim + i * .07, "comemora", "rindo")); M.brilha(outdoor, tFim, .4);
   // ===== 17: manda para o amigo =====

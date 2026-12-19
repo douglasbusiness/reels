@@ -67,7 +67,7 @@ export function montar(M) {
     const p = M.placa(1.4, .32, (c, w, h) => { c.fillStyle = "#14213d"; M.rr(c, 2, 2, w - 4, h - 4, 14); c.fill(); c.fillStyle = "#ffd21f"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `900 ${h * .55}px Montserrat`; c.fillText("TICKET MÉDIO", w / 2, h * .56); }, 380); p.position.set(0, .55, .46); g.add(p); }, X, 0, Z);
   const bandeja = O.livre(g => { M.add(M.caixa(1.7, .05, .7, .02), "#3aa0ff", 0, .025, 0, g); M.add(M.caixa(1.75, .08, .04, .02), "#1d5fbf", 0, .05, .35, g); }, X, TY - .04, Z + .05);
   M.pop(balcao, P(5, "montar"), { de: "cai" }); M.poeira(P(5, "montar") + .2, X, .1, Z + .7, "#ffffff"); M.pop(bandeja, P(5, "bandeja"));
-  eu.vai(tMonta, 1.0, 1.15, .8).gira(tMonta, 1.2).gira(tMonta + .8, .7).faz(tMonta + .75, "aponta", "rindo"); M.camera(tMonta, [1.2, 2.1, 7.6], [2.0, 1.7, 0], { d: .6 }); M.etiqueta(P(5, "três"), L(6) - .05, "3 PARTES", "roxo"); M.emote(P(5, "ticket"), L(6), eu, "💡");
+  eu.vai(tMonta, 1.0, 1.15, .8).gira(tMonta, 1.2).gira(tMonta + .8, .7).faz(tMonta + .75, "aponta", "rindo"); M.camera(tMonta, [1.2, 2.1, 7.6], [2.0, 1.7, 0], { corta: true }); M.etiqueta(P(5, "três"), L(6) - .05, "3 PARTES", "roxo"); M.emote(P(5, "ticket"), L(6), eu, "💡");
   // peças
   const peca = (x, z, f) => O.livre(g => f(g), X + x, TY, Z + z);
   const pLanche = peca(-.05, .05, g => lanche(g, 1.15));
