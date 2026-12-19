@@ -1,0 +1,42 @@
+[
+{
+"destaque": "Quanto pagar por venda?",
+"titulo": "A conta que mostra se dá lucro",
+"texto": "5 passos. Salva para usar."
+},
+{
+"destaque": "1. Ticket",
+"titulo": "Comece pelo preço do produto principal",
+"texto": "☐ Anote o preço do produto da frente\n☐ Use a moeda da sua conta de anúncios\n☐ Esse é o número-base de todas as contas"
+},
+{
+"destaque": "2. Ticket médio",
+"titulo": "Some o que costuma sair junto",
+"texto": "Ticket médio = produto + order bumps + upsells que as pessoas costumam comprar.\n\nO ideal: pelo menos 3 order bumps que combinem com o produto e 1 ou 2 upsells."
+},
+{
+"destaque": "3. Teto",
+"titulo": "O custo por venda fica abaixo do ticket médio",
+"texto": "E ainda sobra lucro depois das taxas e dos impostos.\n\nReferência da aula:\nproduto de R$ 47 aguenta pagar\nuns R$ 30 a 35 por venda."
+},
+{
+"destaque": "4. Alarme",
+"titulo": "Finalização de compra até 10% do ticket",
+"texto": "☐ Produto de R$ 47: até R$ 4,70 por finalização\n☐ Passou disso e não vendeu: está queimando verba\n☐ Ficou dentro e ainda não vendeu: deixa rodar"
+},
+{
+"destaque": "5. Decisão",
+"titulo": "Use a conta para desligar ou manter",
+"texto": "☐ Gastou 1 custo por venda sem finalização nem venda: desliga o anúncio\n☐ Quase não gastou: ainda não foi testado\n☐ Campanha que já vende: só sai se estourar o custo por venda nos últimos 7 dias"
+},
+{
+"destaque": "Quem manda",
+"titulo": "É o custo por venda",
+"texto": "• CPM, CPC e frequência não dizem se há lucro\n• Vende dentro do teto? Fica, mesmo com CTR baixo\n• ROAS baixo também pode ser lucro, e com volume dá para escalar"
+},
+{
+"destaque": "Salva essa conta",
+"titulo": "Segue o perfil e salva esse post",
+"texto": "Acesse o link da bio para aprender a escalar sem ficar no prejuízo."
+}
+]
