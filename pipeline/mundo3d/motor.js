@@ -11,7 +11,8 @@ const rnd = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x -
 export const U = { clamp, lerp, seg, io, eo, back, rnd };
 const limpa = w => w.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
 
-export function criarMundo({ tempos, cenario = "parque", marca = "@douglas.business00" }) {
+export function criarMundo({ tempos, cenario = "parque", marca = "@douglas.business00", suave = false }) {
+  const noturno = cenario === "noite" || cenario === "ruanoite";
   const gl = document.createElement("canvas"); const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
   R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
   const out = document.getElementById("out"); out.width = W; out.height = H; const c = out.getContext("2d");
@@ -25,7 +26,7 @@ export function criarMundo({ tempos, cenario = "parque", marca = "@douglas.busin
   M.P = (i, palavra, n = 0) => { const a = tempos.linhas[i].palavras.filter(p => limpa(p.w) === limpa(palavra)); if (!a[n]) throw new Error(`palavra "${palavra}" não está na linha ${i}`); return a[n].s; };
 
   // ---------- materiais e peças ----------
-  const mat = (cor, o = {}) => new THREE.MeshLambertMaterial({ color: cor, flatShading: o.liso ? false : true, ...(o.tex ? { map: o.tex, color: "#fff" } : {}), ...(o.alfa ? { transparent: true, opacity: o.alfa } : {}) });
+  const mat = (cor, o = {}) => new THREE.MeshLambertMaterial({ color: cor, flatShading: o.liso || suave ? false : true, ...(o.tex ? { map: o.tex, color: "#fff" } : {}), ...(o.alfa ? { transparent: true, opacity: o.alfa } : {}) });
   const add = (geo, m, x = 0, y = 0, z = 0, pai = scene) => { const o = new THREE.Mesh(geo, typeof m === "string" ? mat(m) : m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; pai.add(o); return o; };
   const caixa = (w, h, d, r = .05) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
   const bola = (r, d = 2) => new THREE.IcosahedronGeometry(r, d), cil = (a, b, h, n = 12) => new THREE.CylinderGeometry(a, b, h, n), cone = (r, h, n = 10) => new THREE.ConeGeometry(r, h, n);
@@ -46,13 +47,14 @@ export function criarMundo({ tempos, cenario = "parque", marca = "@douglas.busin
     neve: { ceu: ["#4c9be6", "#d7efff"], chao: "#eef5fb", faixa: "#cfe1ef", fundo: ["#c5dbec", "#a9c7df", "#8fb3d0"] },
     deserto: { ceu: ["#f08a4b", "#ffe0a8"], chao: "#e9b872", faixa: "#d79c55", fundo: ["#d98a4e", "#c47340", "#a95d3a"] },
     cidade: { ceu: ["#3c8fe0", "#c4e8ff"], chao: "#b9c2cc", faixa: "#8d98a6", fundo: ["#6f86b8", "#8a9fca", "#5c73a4"] },
+    ruanoite: { ceu: ["#050a24", "#1c2b6b"], chao: "#34363f", faixa: "#5d606b", fundo: ["#232c4a", "#1c2440", "#2a3354"] },
     noite: { ceu: ["#141c4a", "#5b4a9c"], chao: "#4d8a5b", faixa: "#a99b7d", fundo: ["#2f5d55", "#29504e", "#234447"] },
   }[cenario];
   { // céu em degradê, sol, luz
     const s = document.createElement("canvas"); s.width = 4; s.height = 256; const x = s.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(.25, CEN.ceu[0]); g.addColorStop(.62, CEN.ceu[1]); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
     const tx = new THREE.CanvasTexture(s); tx.colorSpace = THREE.SRGBColorSpace; scene.background = tx;
-    scene.add(new THREE.HemisphereLight("#ffffff", CEN.chao, cenario === "noite" ? 1.25 : 1.75));
-    const sol = new THREE.DirectionalLight(cenario === "noite" ? "#c9d4ff" : "#fff1d6", cenario === "noite" ? 1.7 : 2.5); sol.position.set(-7, 12, 9); sol.target.position.set(2, 0, 0); sol.castShadow = true;
+    scene.add(new THREE.HemisphereLight(cenario === "ruanoite" ? "#9fb0ff" : "#ffffff", CEN.chao, cenario === "ruanoite" ? .75 : cenario === "noite" ? 1.25 : 1.75));
+    const sol = new THREE.DirectionalLight(noturno ? "#c9d4ff" : "#fff1d6", cenario === "ruanoite" ? .8 : cenario === "noite" ? 1.7 : 2.5); sol.position.set(-7, 12, 9); sol.target.position.set(2, 0, 0); sol.castShadow = true;
     sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -13, right: 13, top: 12, bottom: -10, near: 1, far: 40 }); sol.shadow.bias = -.0006; sol.shadow.normalBias = .03; scene.add(sol, sol.target);
     const ch = add(new THREE.PlaneGeometry(160, 120), CEN.chao, 0, 0, 0); ch.rotation.x = -Math.PI / 2; ch.castShadow = false;
     const fx = add(new THREE.PlaneGeometry(160, 2.6), CEN.faixa, 0, .012, -5.2); fx.rotation.x = -Math.PI / 2; fx.castShadow = false;
@@ -62,13 +64,13 @@ export function criarMundo({ tempos, cenario = "parque", marca = "@douglas.busin
       add(cil(.13, .2, 1.5, 7), "#8a5a34", 0, .75, 0, g);
       if (cenario === "neve") [0, 1, 2].forEach(k => { add(cone(1 - k * .24, 1.1, 8), k === 2 ? "#f5fbff" : "#2f8a63", 0, 1.6 + k * .62, 0, g); });
       else { const v = ["#3fa34d", "#56b848", "#2f9152"][i % 3]; add(bola(.95, 1), v, 0, 2.2, 0, g); add(bola(.65, 1), v, .6, 1.85, .2, g); add(bola(.6, 1), v, -.58, 1.9, -.1, g); } };
-    const predio = (x, z, i) => { const h = 4 + rnd(i) * 6, g = grupo(x, 0, z); add(new THREE.BoxGeometry(2.6, h, 2), CEN.fundo[i % 3], 0, h / 2, 0, g); for (let a = 0; a < h - 1; a += .9) for (let b = -1; b < 2; b++) semSombra(add(new THREE.BoxGeometry(.4, .5, .05), rnd(i * 9 + a * 7 + b) > .4 ? "#ffe9a3" : "#4a5d8a", b * .75, a + .8, 1.01, g)); };
-    if (cenario === "cidade") { for (let i = 0; i < 16; i++) predio(-24 + i * 3.2, -13 - (i % 3), i); }
+    const predio = (x, z, i) => { const h = 4 + rnd(i) * 6, g = grupo(x, 0, z); add(new THREE.BoxGeometry(2.6, h, 2), CEN.fundo[i % 3], 0, h / 2, 0, g); for (let a = 0; a < h - 1; a += .9) for (let b = -1; b < 2; b++) semSombra(add(new THREE.BoxGeometry(.4, .5, .05), rnd(i * 9 + a * 7 + b) > .4 ? (cenario === "ruanoite" ? new THREE.MeshBasicMaterial({ color: "#ffd98a" }) : "#ffe9a3") : "#4a5d8a", b * .75, a + .8, 1.01, g)); };
+    if (cenario === "cidade" || cenario === "ruanoite") { for (let i = 0; i < 16; i++) predio(-24 + i * 3.2, -13 - (i % 3), i); }
     else for (let i = 0; i < 9; i++) { const m = semSombra(add(new THREE.SphereGeometry(6 + rnd(i) * 3, 14, 8), CEN.fundo[i % 3], -32 + i * 8, -3.2 - rnd(i + 5), -20 - (i % 2) * 5)); m.scale.y = cenario === "deserto" ? 1 : .85; }
     [[-5.6, -3.1, 1.15], [-2.9, -8, 1.3], [1.1, -8.6, 1.2], [4.4, -7.9, 1.4], [8.2, -3.6, 1.2], [10.5, -7.5, 1.5], [-9, -7, 1.5], [13.5, -3, 1.25], [-8.5, -1.5, 1]].forEach(([x, z, s], i) => arvore(x, z, s, i));
     for (let i = 0; i < 46; i++) { const x = -9 + rnd(i) * 22, z = -3.6 + rnd(i + 70) * 7.5; if (cenario === "parque" || cenario === "noite") { const f = grupo(x, 0, z); if (i % 2) { add(cone(.05, .2, 4), "#4f9e3c", 0, .1, 0, f); add(cone(.04, .15, 4), "#4f9e3c", .07, .07, 0, f); } else { add(cil(.012, .012, .2, 4), "#3c8f3c", 0, .1, 0, f); add(bola(.055, 0), ["#ff6f91", "#ffd23f", "#ffffff", "#b388ff"][i % 4], 0, .22, 0, f); } } else if (i % 2) add(bola(.06 + rnd(i) * .1, 0), CEN.faixa, x, .03, z); }
-    if (cenario !== "deserto" && cenario !== "cidade") for (let i = 0; i < 30; i++) { const x = -18 + i * 1.3; add(caixa(.16, .75, .08, .03), "#fbf6ea", x, .42, -6.9); if (i % 1 === 0) add(new THREE.BoxGeometry(1.3, .09, .05), "#fbf6ea", x + .6, .52, -6.95); }
-    const nuvens = []; for (let i = 0; i < 7; i++) { const g = grupo(-20 + i * 7, 8 + rnd(i) * 4, -26); [[0, 0, 1.2], [1.2, -.2, .9], [-1.2, -.25, .85], [.5, .5, .8]].forEach(([x, y, r]) => semSombra(add(bola(r, 1), new THREE.MeshLambertMaterial({ color: "#fff", emissive: cenario === "noite" ? "#334" : "#8fa8bb", flatShading: true }), x, y, 0, g))); nuvens.push([g, g.position.x]); }
+    if (cenario !== "deserto" && cenario !== "cidade" && cenario !== "ruanoite") for (let i = 0; i < 30; i++) { const x = -18 + i * 1.3; add(caixa(.16, .75, .08, .03), "#fbf6ea", x, .42, -6.9); if (i % 1 === 0) add(new THREE.BoxGeometry(1.3, .09, .05), "#fbf6ea", x + .6, .52, -6.95); }
+    const nuvens = []; for (let i = 0; i < 7; i++) { const g = grupo(-20 + i * 7, 8 + rnd(i) * 4, -26); [[0, 0, 1.2], [1.2, -.2, .9], [-1.2, -.25, .85], [.5, .5, .8]].forEach(([x, y, r]) => semSombra(add(bola(r, 1), new THREE.MeshLambertMaterial({ color: "#fff", emissive: noturno ? "#334" : "#8fa8bb", flatShading: true }), x, y, 0, g))); nuvens.push([g, g.position.x]); }
     passo(t => nuvens.forEach(([g, x], i) => g.position.x = x + t * (.08 + i * .01)));
   }
 
@@ -198,6 +200,8 @@ export function criarMundo({ tempos, cenario = "parque", marca = "@douglas.busin
   M.assinatura = (t0, s = marca) => camadas.push(t => { if (t < t0) return; const k = eo(seg(t, t0, t0 + .3)); c.save(); c.globalAlpha = k; c.font = "800 50px Montserrat"; const w = c.measureText(s).width + 80; c.fillStyle = "rgba(15,20,40,.78)"; rr(c, (W - w) / 2, 1440, w, 100, 24); c.fill(); c.textAlign = "center"; c.textBaseline = "middle"; texto(s, W / 2, 1492, 50, "#fff"); c.restore(); });
 
   M.capa = (t, l1, l2, cor = "#ffcf1a") => { M.modoCapa = true; M.render(t, true); c.save(); c.textAlign = "center"; c.textBaseline = "middle"; [[l1, 400, "#fff", 150], [l2, 560, cor, 170]].forEach(([s, y, k, m]) => { c.save(); c.translate(W / 2, y); c.rotate(-.04); const f = cabe(s, m, 960, 900); texto(s, 0, 8, f, "#101018", "#101018", f * .3, 900); texto(s, 0, 0, f, k, "#101018", f * .2, 900); c.restore(); }); c.restore(); };
-  M.render = (t, limpo) => { passos.forEach(f => f(t)); scene.updateMatrixWorld(); R.render(scene, cam); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.drawImage(gl, 0, 0); c.drawImage(vinheta, 0, 0, W, H); if (limpo) return; camadas.forEach(f => { c.save(); f(t); c.restore(); }); legenda(t); };
+  M.render = (t, limpo) => { passos.forEach(f => f(t)); scene.updateMatrixWorld(); R.render(scene, cam); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; const fl = M.filtro ? M.filtro(t) : ""; if (fl) { c.filter = fl; c.drawImage(gl, -20, -20, W + 40, H + 40); c.filter = "none"; } else c.drawImage(gl, 0, 0); c.drawImage(vinheta, 0, 0, W, H); if (limpo) return; camadas.forEach(f => { c.save(); f(t); c.restore(); }); (M.legendaFn || legenda)(t); };
+  // ganchos para estilos extras (ex.: curioso.js do canal Emily Castro): não mudam nada nos vídeos antigos
+  Object.assign(M, { ctx: c, fila, tempos, aux: { texto, rr, cabe, vida, naTela, topo, CORES, W, H } });
   return M;
 }

@@ -5,5 +5,5 @@
 const v = new URLSearchParams(location.search).get("video");
 await Promise.all([document.fonts.load("800 40px Montserrat", "Ação"), document.fonts.load("900 40px Montserrat", "Ação")]);
 const { criarMundo } = await import("/motor.js"), filme = await import(`/v/filme.js`), tempos = await (await fetch(`/v/tempos.json`)).json();
-const M = criarMundo({ tempos, cenario: filme.cenario, ...(filme.marca ? { marca: filme.marca } : {}) }); filme.montar(M); window.M = M; M.render(0); window.pronto = true;
+const M = criarMundo({ tempos, cenario: filme.cenario, ...(filme.marca ? { marca: filme.marca } : {}), suave: !!filme.suave }); filme.montar(M); window.M = M; M.render(0); window.pronto = true;
 </script>
