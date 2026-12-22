@@ -1,0 +1,21 @@
+Tem uma contagem regressiva no seu Gerenciador de Eventos, e quando ela zera, a Meta mexe no seu Pixel.
+Funciona assim: aparece um aviso pedindo para adicionar eventos que estão faltando.
+A inteligência artificial da Meta olha os botões do seu site e cria esses eventos sozinha.
+Você tem sete dias para revisar. Depois disso, o evento entra.
+Parece ajuda, mas tem um risco.
+Um especialista americano em anúncios recebeu treze eventos recomendados.
+E alguns repetiam eventos que ele já mandava, só que disparados de outro jeito.
+Aí a mesma ação pode aparecer duas vezes no seu relatório.
+E a compra criada assim vem sem valor e sem moeda.
+Então vamos levantar a cerca do seu Pixel, em quatro estacas.
+Primeiro, abra o Gerenciador de Eventos e procure esse aviso com os dias contando.
+Essa é a contagem.
+Segundo, compare cada evento da lista com os que você já tem. Se já existe, não adicione.
+Esse é o filtro do repetido.
+Terceiro, se algum entrou errado, exclua. Em controles de eventos, dá para impedir a Meta de criar aquele tipo.
+Esse é o bloqueio.
+Quarto, se você não mexe com código e tem poucos eventos, o recurso pode ajudar. Se já configurou tudo com cuidado, pense em desligar.
+Essa é a decisão.
+Parabéns! Agora, quando a contagem zerar, você já sabe o que fazer.
+Manda para aquele amigo que anuncia e nunca abre o Gerenciador de Eventos.
+Segue o perfil para não perder nenhuma dica e salva esse vídeo.
