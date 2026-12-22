@@ -33,16 +33,32 @@ fx = np.zeros(N + SR * 2)
 for s in sons:
     if s["nome"] not in K: print("som desconhecido:", s["nome"]); continue
     y = K[s["nome"]](); i = max(0, int(s["t"] * SR)); y = y[:max(0, len(fx) - i)]; fx[i:i + len(y)] += y * s["vol"]
-# trilha: ukulele dedilhado + baixo + palminha, 104 bpm
-bat = 60 / 104; mus = np.zeros(N + SR * 2); AC = [[261.6, 329.6, 392, 523.3], [196, 246.9, 293.7, 392], [220, 261.6, 329.6, 440], [174.6, 220, 261.6, 349.2]]
-def corda(f, d=.5):
-    t = T(d); return sum(np.sin(2 * np.pi * f * h * t + .2 * h) * np.exp(-t * (6 + 3.2 * h)) / h ** 1.2 for h in range(1, 7)) * .3
-b = 0
-while b * bat * .5 * SR < N:
-    ac = AC[(b // 8) % 4]; t0 = b * bat * .5; i = int(t0 * SR); y = corda(ac[[0, 2, 1, 3, 2, 1, 3, 2][b % 8]] * 2); mus[i:i + len(y)] += y[:len(mus) - i] * .8
-    if b % 4 == 0: y = np.sin(2 * np.pi * ac[0] / 2 * T(.45)) * np.exp(-T(.45) * 6) * .5; mus[i:i + len(y)] += y[:len(mus) - i]
-    if b % 4 == 2: y = ruido(.07, 1200, 4500) * np.exp(-T(.07) * 50) * .3; mus[i:i + len(y)] += y[:len(mus) - i]
-    b += 1
+TRILHA = sys.argv[4] if len(sys.argv) > 4 else "ukulele"
+if TRILHA == "misterio":
+    # trilha de suspense para vídeos longos: tapete grave em lá menor + pulso lento, 70 bpm
+    mus = np.zeros(N + SR * 2); bat = 60 / 70; AC = [[110, 130.8, 164.8], [87.3, 110, 130.8], [98, 123.5, 146.8], [82.4, 103.8, 123.5]]
+    seg_ = bat * 8; k = 0
+    while k * seg_ * SR < N:
+        ac = AC[k % 4]; t = T(seg_ + 1.5); env_ = np.minimum(1, t / 1.2) * np.minimum(1, (seg_ + 1.5 - t) / 1.5)
+        y = sum(np.sin(2 * np.pi * f * t) + .35 * np.sin(2 * np.pi * f * 2.003 * t) for f in ac) * env_ * .16
+        i = int(k * seg_ * SR); mus[i:i + len(y)] += y[:len(mus) - i]
+        for b2 in range(8):
+            if b2 % 2 == 0:
+                y = np.sin(2 * np.pi * 55 * T(.35)) * np.exp(-T(.35) * 9) * .55; i2 = i + int(b2 * bat * SR); mus[i2:i2 + len(y)] += y[:len(mus) - i2]
+            if b2 in (3, 7):
+                y = sino(ac[2] * 4, 1.4, 3) * .07; i2 = i + int(b2 * bat * SR); mus[i2:i2 + len(y)] += y[:len(mus) - i2]
+        k += 1
+else:
+    # trilha: ukulele dedilhado + baixo + palminha, 104 bpm
+    bat = 60 / 104; mus = np.zeros(N + SR * 2); AC = [[261.6, 329.6, 392, 523.3], [196, 246.9, 293.7, 392], [220, 261.6, 329.6, 440], [174.6, 220, 261.6, 349.2]]
+    def corda(f, d=.5):
+        t = T(d); return sum(np.sin(2 * np.pi * f * h * t + .2 * h) * np.exp(-t * (6 + 3.2 * h)) / h ** 1.2 for h in range(1, 7)) * .3
+    b = 0
+    while b * bat * .5 * SR < N:
+        ac = AC[(b // 8) % 4]; t0 = b * bat * .5; i = int(t0 * SR); y = corda(ac[[0, 2, 1, 3, 2, 1, 3, 2][b % 8]] * 2); mus[i:i + len(y)] += y[:len(mus) - i] * .8
+        if b % 4 == 0: y = np.sin(2 * np.pi * ac[0] / 2 * T(.45)) * np.exp(-T(.45) * 6) * .5; mus[i:i + len(y)] += y[:len(mus) - i]
+        if b % 4 == 2: y = ruido(.07, 1200, 4500) * np.exp(-T(.07) * 50) * .3; mus[i:i + len(y)] += y[:len(mus) - i]
+        b += 1
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{pasta}/voz.wav", "-ac", "1", "-ar", str(SR), "-af", "highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=4", "/tmp/_voz.wav"], check=True)
 v, _ = sf.read("/tmp/_voz.wav"); voz = np.zeros(N); voz[:min(N, len(v))] = v[:N]; voz /= np.abs(voz).max()
 env = np.convolve(np.abs(voz), np.ones(4410) / 4410, "same"); duck = 1 - .5 * np.clip(env / .12, 0, 1)

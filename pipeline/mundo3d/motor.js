@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 export { THREE };
-export const W = 1080, H = 1920;
+export let W = 1080, H = 1920;   // formato "horizontal" (vídeos longos) troca para 1920×1080
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
 const seg = (t, a, b) => clamp((t - a) / (b - a)), io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, eo = k => 1 - Math.pow(1 - k, 3);
 const back = (k, s = 1.9) => k <= 0 ? 0 : k >= 1 ? 1 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
@@ -11,12 +11,13 @@ const rnd = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x -
 export const U = { clamp, lerp, seg, io, eo, back, rnd };
 const limpa = w => w.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
 
-export function criarMundo({ tempos, cenario = "parque", marca = "@douglas.business00", suave = false }) {
+export function criarMundo({ tempos, cenario = "parque", marca = "@douglas.business00", suave = false, formato = "vertical" }) {
+  if (formato === "horizontal") { W = 1920; H = 1080; } else { W = 1080; H = 1920; }
   const noturno = cenario === "noite" || cenario === "ruanoite";
   const gl = document.createElement("canvas"); const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
   R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
   const out = document.getElementById("out"); out.width = W; out.height = H; const c = out.getContext("2d");
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, W / H, .1, 160);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(formato === "horizontal" ? 30 : 36, W / H, .1, 160);
   const passos = [], sons = [], M = { THREE, scene, cam, sons, dur: tempos.dur, U };
   const passo = f => passos.push(f);
   const som = (t, nome, vol = 1) => sons.push({ t: +t.toFixed(3), nome, vol });
