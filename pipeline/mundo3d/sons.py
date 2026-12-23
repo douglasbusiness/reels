@@ -44,9 +44,9 @@ if TRILHA == "misterio":
         i = int(k * seg_ * SR); mus[i:i + len(y)] += y[:len(mus) - i]
         for b2 in range(8):
             if b2 % 2 == 0:
-                y = np.sin(2 * np.pi * 55 * T(.35)) * np.exp(-T(.35) * 9) * .55; i2 = i + int(b2 * bat * SR); mus[i2:i2 + len(y)] += y[:len(mus) - i2]
+                y = np.sin(2 * np.pi * 55 * T(.35)) * np.exp(-T(.35) * 9) * .55; i2 = i + int(b2 * bat * SR); n2 = max(0, min(len(y), len(mus) - i2)); mus[i2:i2 + n2] += y[:n2]
             if b2 in (3, 7):
-                y = sino(ac[2] * 4, 1.4, 3) * .07; i2 = i + int(b2 * bat * SR); mus[i2:i2 + len(y)] += y[:len(mus) - i2]
+                y = sino(ac[2] * 4, 1.4, 3) * .07; i2 = i + int(b2 * bat * SR); n2 = max(0, min(len(y), len(mus) - i2)); mus[i2:i2 + n2] += y[:n2]
         k += 1
 else:
     # trilha: ukulele dedilhado + baixo + palminha, 104 bpm
