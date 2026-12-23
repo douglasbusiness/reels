@@ -1,0 +1,20 @@
+Você compara o seu anúncio com a média da conta inteira, e desliga o criativo errado.
+Na conta inteira, entram também as campanhas que dão prejuízo.
+Então a sua média fica torta, e a sua régua também.
+Você corta quem ia vender, e mantém quem só gasta.
+Na Seleta, a régua certa se chama métricas base.
+São as médias só das campanhas que dão lucro.
+Então vamos montar o banquinho das métricas base, com três pernas.
+Primeiro, filtre só as campanhas que dão retorno, e tire a média do CTR.
+Essa é a perna do CTR.
+Depois, tire a média do custo por finalização de compra.
+Essa é a perna da finalização.
+Por último, tire a média do custo por venda.
+Essa é a perna do CPA.
+Agora, com a oferta validada, você usa o banquinho já no primeiro dia.
+Se a finalização média é oito reais e onze centavos, e o anúncio gastou doze reais sem nenhuma finalização, ele sai.
+Se o CTR médio é dois vírgula quarenta e cinco por cento, e o anúncio está em zero vírgula trinta, ele sai também.
+Mas atenção, oferta ainda não validada espera quarenta e oito horas sem mexer.
+Parabéns! Agora você corta com a régua certa.
+Manda para aquele amigo que desliga anúncio no achismo.
+Segue o perfil para não perder nenhuma dica e salva esse vídeo.
