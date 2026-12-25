@@ -3,7 +3,7 @@
 # Narração própria (gravada): salve como voz.wav na pasta e rode com a opção "gravada".
 import sys, re, os, json, glob, difflib, unicodedata, subprocess, numpy as np, soundfile as sf
 pasta = sys.argv[1]; qual = sys.argv[2] if len(sys.argv) > 2 else "homem"; vel = float(sys.argv[3]) if len(sys.argv) > 3 else 1.14
-PRON = {r"\bCTR\b": "cê tê érre", r"\bCPA\b": "cê pê á", r"\bROAS\b": "róas", r"\bCPM\b": "cê pê ême", r"\bCPC\b": "cê pê cê", r"\bCTA\b": "cê tê á", r"\bROI\b": "rói", r"\bticket\b": "tíquet", r"\b[Pp]ixel\b": "píksel", r"\bThreads\b": "trédis", r"\bMosseri\b": "Mosséri", r"\b[Hh]eadline\b": "réd laine", r"\b[Mm]ockup\b": "mócape"}
+PRON = {r"\bCTR\b": "cê tê érre", r"\bCPA\b": "cê pê á", r"\bROAS\b": "róas", r"\bCPM\b": "cê pê ême", r"\bCPC\b": "cê pê cê", r"\bCTA\b": "cê tê á", r"\bROI\b": "rói", r"\bticket\b": "tíquet", r"\b[Pp]ixel\b": "píksel", r"\bThreads\b": "trédis", r"\bMosseri\b": "Mosséri", r"\b[Hh]eadline\b": "réd laine", r"\b[Mm]ockup\b": "mócape", r"\bReel Overlay\b": "ríl ôverlei"}
 VOZES = {"homem": "pm_alex:0.6,pm_santa:0.4", "mulher": "pf_dora:0.7,af_heart:0.3"}
 linhas = [l.strip() for l in open(f"{pasta}/fala.txt", encoding="utf-8") if l.strip()]
 def fala(t):
