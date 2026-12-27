@@ -41,5 +41,6 @@ Modelo pronto e completo: `longo-onoda/filme.js` (Hiroo Onoda, 9min30, publicado
    - Nada em inglês na tela.
 3. Confira: `node render.mjs longo-<slug> folha /tmp/f.jpg <um tempo a cada ~12 s>` e OLHE: rosto visível, câmera fora das paredes e árvores, etiqueta legível, personagem certo em cada cena. Corrija.
 4. Renderize a **24 fps** (`nohup node render.mjs longo-<slug> /tmp/longo-mudo.mp4 24 > /tmp/rl.log 2>&1 &`): ~0,4 s por quadro → ~95 min para 10 min de vídeo.
+   Mais rápido (a máquina tem 2 núcleos e o render usa 1): rode em duas metades ao mesmo tempo com `render-parte.mjs` (igual ao render.mjs, com INI/FIM em quadros): `INI=0 FIM=<metade> nohup node render-parte.mjs longo-<slug> /tmp/parte1.mp4 24 &` e `INI=<metade> nohup node render-parte.mjs longo-<slug> /tmp/parte2.mp4 24 &` (metade = duração × 24 / 2); depois junte com `ffmpeg -f concat -safe 0 -i lista.txt -c copy /tmp/longo-mudo.mp4`. Roanoke (14 min): ~2h em vez de ~4h30.
 5. Mixe com a trilha de suspense: `python3 -I sons.py longo-<slug> /tmp/longo-mudo.mp4 youtube/longos/AAAA-MM-DD-<slug>.mp4 misterio`. Arquivo < 100 MB (o Windsor só aceita até 100 MB; se passar, reencode com `-crf 26`).
 6. Capa 1280×720: `node capa-longo.mjs longo-<slug> <segundo> "LINHA 1" "LINHA 2" youtube/longos/AAAA-MM-DD-<slug>.jpg`.
