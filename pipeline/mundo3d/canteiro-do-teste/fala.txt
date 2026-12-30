@@ -1,0 +1,17 @@
+Nunca coloque criativo novo na campanha que vende.
+Você tem uma campanha dando lucro, e quer testar um criativo novo.
+Então você entra nela, adiciona o criativo, troca um anúncio e mexe na configuração.
+E a campanha que vendia todo dia pode parar de vender.
+Então vamos montar o canteiro do teste, com quatro peças.
+Primeiro, o canteiro: todo teste é numa campanha nova, ao lado. Duplica a estrutura e troca os criativos por novos.
+Esse é o canteiro.
+Depois, as sementes: criativos novos e diferentes entre si. Nunca duplique a campanha com o mesmo criativo.
+Essas são as sementes.
+Então, o relógio: programe a campanha nova para começar à meia-noite.
+Esse é o relógio.
+Por último, a cerca: na campanha que vende, você não troca criativo, não adiciona anúncio e não muda a configuração.
+Essa é a cerca.
+E quando o teste achar um vencedor, ele fica na campanha onde nasceu. Tirar ele de lá perde a otimização.
+Parabéns! Você montou o canteiro que testa sem matar o que vende.
+Manda para aquele amigo que mexe na campanha que está vendendo.
+Segue o perfil para não perder nenhuma dica e salva esse vídeo.
